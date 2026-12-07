@@ -1,47 +1,52 @@
-# ===============================================
-# 🎓 EduChampion Dashboard - Modular Integration
-# Author: Khurram Rashid | Amity University Mumbai.  
-# =============================================== 
-  
+"""EduChampion - explainable, fair and green student-success analytics, by Ibtidaa Tech.
+
+Entry point for Streamlit:  streamlit run app.py
+"""
+from pathlib import Path
+
 import streamlit as st
-from agent2_model_performance import run_agent2_dashboard
-from agent3_lstm_analysis import run_agent3_dashboard
-from agent4_explainability import run_agent4_dashboard
-from agent5_sustainability import run_agent5_dashboard
-from agent6_student_dashboard import run_agent6_dashboard
-from agent7_prediction_interface import run_agent7_dashboard
 
-# Page setup
-st.set_page_config(page_title="EduChampion Dashboard", layout="wide")
-st.title("🎓 EduChampion: Sustainable & Explainable Learning Analytics Dashboard")
-st.caption("Developed by Khurram Rashid | Amity University Mumbai")
+st.set_page_config(
+    page_title="EduChampion · Ibtidaa Tech",
+    page_icon="🎓",
+    layout="wide",
+    initial_sidebar_state="auto",
+    menu_items={
+        "About": "EduChampion by Ibtidaa Tech — From Beginning to Impact. https://ibtidaatech.com",
+        "Report a bug": "mailto:ibtidaatech@gmail.com",
+    },
+)
 
-# Tabs for each agent
-tabs = st.tabs([
-    "📊 Model Performance (Agent 2)",
-    "🧠 LSTM Pattern Discovery (Agent 3)",
-    "💡 Explainability (Agent 4)",
-    "🌱 Sustainability (Agent 5)",
-    "🎓 Student Visualization (Agent 6)",
-    "🔮 Prediction Interface (Agent 7)"
-])
+from core import branding, ui  # noqa: E402  (after set_page_config)
 
+LOGO = Path(__file__).resolve().parent / "assets" / "logo.png"
+if LOGO.exists():
+    st.logo(str(LOGO), link=branding.COMPANY_SITE, size="large")
 
-with tabs[0]:
-    run_agent2_dashboard()
+ui.inject_css()
 
-with tabs[1]:
-    run_agent3_dashboard()
+t = ui.t
+pages = [
+    st.Page("views/home.py", title=t("nav_home"), icon="🏠", url_path="home", default=True),
+    st.Page("views/predict.py", title=t("nav_predict"), icon="🔮", url_path="predict"),
+    st.Page("views/early_warning.py", title=t("nav_class"), icon="🚦", url_path="early_warning"),
+    st.Page("views/performance.py", title=t("nav_performance"), icon="📊", url_path="performance"),
+    st.Page("views/explain.py", title=t("nav_explain"), icon="💡", url_path="explain"),
+    st.Page("views/fairness.py", title=t("nav_fairness"), icon="⚖️", url_path="fairness"),
+    st.Page("views/green.py", title=t("nav_green"), icon="🌱", url_path="green"),
+    st.Page("views/about.py", title=t("nav_about"), icon="ℹ️", url_path="about"),
+]
+nav = st.navigation(pages, position="sidebar")
 
-with tabs[2]:
-    run_agent4_dashboard()
+ui.sidebar_controls()
+st.sidebar.divider()
+st.sidebar.markdown(f"**🌦️ {t('weather_title')}**")
+card_slot = st.sidebar.container()          # drawn after the controls so it never lags a click
+location_box = st.sidebar.expander("📍 " + t("location"), expanded=False)
+ui.location_controls(location_box)
+with card_slot:
+    ui.weather_card(full=False)
 
-with tabs[3]:
-    run_agent5_dashboard()
-
-with tabs[4]:
-    run_agent6_dashboard()
-
-with tabs[5]:
-    run_agent7_dashboard()
-
+ui.header()
+nav.run()
+ui.footer()
