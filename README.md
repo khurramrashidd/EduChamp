@@ -102,4 +102,7 @@ Licensed CC BY 4.0. <https://analyse.kmi.open.ac.uk/open_dataset>
 **Khurram Rashid** — B.Tech CSE, Amity University Mumbai · **Ibtidaa Tech** (MSME/Udyam registered) ·
 [ibtidaatech@gmail.com](mailto:ibtidaatech@gmail.com) · [ibtidaatech.com](https://ibtidaatech.com)
 
-Licensed under the Apache License 2.0 (see `LICENSE`).
+## Licence
+
+© 2026 Ibtidaa Tech. All rights reserved. The code is here to read. To use, copy or change it, ask ibtidaatech@gmail.com
+first. Parts made by others keep their own licences. See [LICENSE](LICENSE).
